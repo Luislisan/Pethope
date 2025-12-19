@@ -1,0 +1,121 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cozy Pet Feeder";
+}
+@Html.AntiForgeryToken()
+
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="hero-card">
+            <div class="text-center mb-4">
+                <h1 class="hero-title display-4"><i class="bi bi-postcard-heart-fill" style="color: var(--primary-color);"></i> PetHope</h1>
+                <p class="hero-subtitle">Watch and feed your furry friends from anywhere!</p>
+            </div>
+            
+            <div class="video-container d-flex flex-column align-items-center justify-content-center">
+                <!-- Video Stream Box -->
+                <div class="video-frame mb-3" style="height: 480px; width: 100%; max-width: 640px; background-color: #000; overflow: hidden; position: relative;">
+                    <img id="cameraStream" src="" alt="Stream Offline" style="width: 100%; height: 100%; object-fit: cover; display: none;" />
+                    
+                    <div id="cameraPlaceholder" style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-camera-video-off" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <span style="font-weight: 600; letter-spacing: 1px; opacity: 0.8;">STREAM OFFLINE</span>
+                    </div>
+                </div>
+
+                <!-- Camera Settings (Collapsible) -->
+                <div class="text-center position-relative w-100">
+                    <button class="btn btn-sm btn-link text-decoration-none text-muted" type="button" data-bs-toggle="collapse" data-bs-target="#cameraSettings" aria-expanded="false" aria-controls="cameraSettings" style="font-size: 0.85rem;">
+                        <i class="bi bi-gear-fill"></i> Setup Camera
+                    </button>
+                    <div class="collapse mt-2" id="cameraSettings">
+                        <div class="d-inline-block p-3" style="background: rgba(255,255,255,0.5); border-radius: 15px;">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-transparent border-0" id="basic-addon1">IP:</span>
+                                <input type="text" class="form-control input-cute" id="cameraIpInput" placeholder="192.168.1.X" aria-label="Camera IP">
+                                <button class="btn btn-primary-cute py-1 px-3" style="border-radius: 0 20px 20px 0; font-size: 0.9rem;" type="button" id="connectCameraBtn">Link</button>
+                            </div>
+                            <small class="text-muted mt-1 d-block" style="font-size: 0.75rem;">Check Arduino Serial Monitor</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <button id="feedBtn" class="btn btn-primary-cute btn-lg">
+                    <span style="margin-right: 8px;">🦴</span> Treat Time!
+                </button>
+                <div id="statusMessage" class="status-msg">
+                    <!-- Status messages will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Feed Button Logic
+        document.getElementById('feedBtn').addEventListener('click', function() {
+            var btn = this;
+            var statusDiv = document.getElementById('statusMessage');
+            
+            btn.disabled = true;
+            btn.innerText = "Releasing...";
+
+            fetch('?handler=ReleaseFood', {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': document.getElementsByName('__RequestVerificationToken')[0].value
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    statusDiv.innerHTML = "<span style='color: var(--accent-color);'>Food Released Successfully! ✨</span>";
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerText = "Treat Time! 🦴";
+                        statusDiv.innerHTML = "";
+                    }, 3000);
+                } else {
+                    statusDiv.innerHTML = "<span style='color: red;'>Error releasing food.</span>";
+                    btn.disabled = false;
+                    btn.innerText = "Treat Time! 🦴";
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.innerHTML = "<span style='color: red;'>Connection Error.</span>";
+                btn.disabled = false;
+                btn.innerText = "Treat Time! 🦴";
+            });
+        });
+
+        // Camera Connection Logic
+        document.getElementById('connectCameraBtn').addEventListener('click', function() {
+            var ip = document.getElementById('cameraIpInput').value;
+            if(ip) {
+                var streamUrl = "http://" + ip + ":81/stream";
+                var img = document.getElementById('cameraStream');
+                var placeholder = document.getElementById('cameraPlaceholder');
+                
+                img.src = streamUrl;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+                
+                // Save to local storage for convenience
+                localStorage.setItem('cameraIp', ip);
+            }
+        });
+
+        // Load saved IP
+        window.addEventListener('load', function() {
+            var savedIp = localStorage.getItem('cameraIp');
+            if(savedIp) {
+                document.getElementById('cameraIpInput').value = savedIp;
+            }
+        });
+    </script>
+}

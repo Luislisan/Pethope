@@ -1,0 +1,73 @@
+@page
+@model AnimalFeederStream.Pages.AboutModel
+@{
+    ViewData["Title"] = "About PetHope";
+}
+
+<div class="container card-cute" style="max-width: 800px; margin-top: 2rem;">
+    <div class="text-center">
+        <h1 class="display-4" style="color: var(--text-color);">About PetHope 🐾</h1>
+        <p class="lead" style="color: #9E7F82; font-style: italic;">Bringing hope and happiness to every pet, one treat at a time.</p>
+    </div>
+
+    <hr style="border-top: 2px dashed var(--accent-color); opacity: 0.5; margin: 2rem 0;">
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-12">
+            <h3 style="color: var(--btn-color);">Our Mission</h3>
+            <p>
+                At <strong>PetHope</strong>, we believe that technology can bring us closer to the animals we love. 
+                Whether you are checking in on your furry friend at home or helping feed shelter animals remotely, 
+                our platform is designed with love, care, and a lot of hope.
+            </p>
+            <p>
+                Our smart feeding system allows for real-time interaction, ensuring no pet ever feels lonely (or hungry!).
+            </p>
+            
+            <div style="background-color: rgba(181, 234, 215, 0.2); padding: 1.5rem; border-radius: 15px; margin-top: 1rem; border-left: 5px solid var(--success-color);">
+                <h4 style="color: var(--text-color); font-weight: bold;"><i class="bi bi-heart-fill" style="color: #FF858F;"></i> Why Donate?</h4>
+                <p class="mb-0">
+                    Your generous donations help us cover the costs of food and server maintenance. 
+                    However, we want you to know: <strong>Every penny possible goes directly to the animals.</strong> 
+                    Our priority is full bellies and wagging tails, not expensive servers!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h3 class="text-center mb-4" style="color: var(--btn-color);">Meet the Team</h3>
+        <div class="row justify-content-center">
+            <!-- Team Member 1 -->
+            <div class="col-md-4 text-center mb-3">
+                <div style="width: 120px; height: 120px; background-color: #eee; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 3px solid var(--accent-color);">
+                    <i class="bi bi-person-fill" style="font-size: 3rem; color: #ccc;"></i>
+                </div>
+                <h5 class="mt-3">Participant 1</h5>
+                <p class="small text-muted">The Dreamer</p>
+            </div>
+            <!-- Team Member 2 -->
+            <div class="col-md-4 text-center mb-3">
+                <div style="width: 120px; height: 120px; background-color: #eee; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 3px solid var(--accent-color);">
+                    <i class="bi bi-person-fill" style="font-size: 3rem; color: #ccc;"></i>
+                </div>
+                <h5 class="mt-3">Participant 2</h5>
+                <p class="small text-muted">The Builder</p>
+            </div>
+            <!-- Team Member 3 -->
+            <div class="col-md-4 text-center mb-3">
+                <div style="width: 120px; height: 120px; background-color: #eee; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 3px solid var(--accent-color);">
+                    <i class="bi bi-person-fill" style="font-size: 3rem; color: #ccc;"></i>
+                </div>
+                <h5 class="mt-3">Participant 3</h5>
+                <p class="small text-muted">The Caretaker</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <h3 style="color: var(--btn-color);">Built with Love 💖</h3>
+        <p>Designed using modern web technologies and ESP32 IoT magic.</p>
+        <button class="btn btn-cute mt-3" onclick="window.location.href='/'">Go Feed Pets! 🦴</button>
+    </div>
+</div>

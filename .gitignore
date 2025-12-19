@@ -1,0 +1,13 @@
+# .NET Core
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+publish/
+
+# Arduino
+*.elf
+*.bin
+*.hex
